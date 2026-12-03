@@ -1,0 +1,10 @@
+.runtime/
+node_modules/
+.env
+.env.*
+!.env.example
+# Run output: never versioned, it can contain identifiers of a real CSMS.
+reports/*
+!reports/.gitkeep
+# Local configuration of the reference CSMS (never versioned)
+csms.env.json

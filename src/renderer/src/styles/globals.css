@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0a0a0f;
+  --color-surface: #111119;
+  --color-surface-hover: #1a1a25;
+  --color-surface-active: #22222f;
+  --color-border: #2a2a3a;
+  --color-border-hover: #3a3a50;
+  --color-text: #e4e4ed;
+  --color-text-muted: #8888a0;
+  --color-text-dim: #555570;
+
+  --color-primary: #6366f1;
+  --color-primary-hover: #818cf8;
+  --color-primary-dim: #4338ca;
+
+  --color-success: #22c55e;
+  --color-success-dim: #166534;
+  --color-warning: #f59e0b;
+  --color-warning-dim: #92400e;
+  --color-error: #ef4444;
+  --color-error-dim: #991b1b;
+  --color-info: #3b82f6;
+  --color-info-dim: #1e40af;
+
+  --color-status-available: #22c55e;
+  --color-status-charging: #3b82f6;
+  --color-status-preparing: #f59e0b;
+  --color-status-faulted: #ef4444;
+  --color-status-unavailable: #6b7280;
+  --color-status-reserved: #a855f7;
+  --color-status-occupied: #f97316;
+  --color-status-suspended: #eab308;
+  --color-status-finishing: #06b6d4;
+
+  --color-msg-sent: #6366f1;
+  --color-msg-received: #22c55e;
+  --color-msg-error: #ef4444;
+  --color-msg-info: #8888a0;
+
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/*
+ * IMPORTANT: All custom styles MUST go inside @layer base so Tailwind
+ * utilities (inside @layer utilities) can override them.
+ * Styles outside @layer ALWAYS beat @layer styles in CSS Cascade Layers.
+ */
+@layer base {
+  html, body, #root {
+    height: 100%;
+    background: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-border-hover);
+  }
+}

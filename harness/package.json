@@ -1,0 +1,34 @@
+{
+  "name": "ev-charger-simulator-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless OCPP charging-station engine and conformance runner (OCPP 2.0.1 Part 6 and OCPP 1.6 OCTT TC_*_CSMS) for a CSMS under test",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "catalog": "node tools/gen-catalog.ts",
+    "tc": "node tools/gen-catalog.ts --show",
+    "catalog16": "node tools/gen-catalog16.ts",
+    "tc16": "node tools/gen-catalog16.ts --show",
+    "new-case": "node tools/new-case.ts",
+    "backend:up": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/backend.ts up",
+    "backend:down": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/backend.ts down",
+    "backend:status": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/backend.ts status",
+    "backend:restart": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/backend.ts restart",
+    "tck": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/cli.ts run",
+    "tck16": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/cli.ts run --version 16",
+    "tck:list": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON src/cli.ts list",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/*.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.9.3"
+  }
+}

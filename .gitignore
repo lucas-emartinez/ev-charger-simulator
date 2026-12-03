@@ -1,0 +1,33 @@
+# Dependencies and build output
+node_modules/
+out/
+dist/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Environment and secrets: never commit them (use .env.example files)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*.csr
+
+# Logs, dumps and run output
+*.log
+logs/
+*.dump
+*.sql.gz
+coverage/
+
+# Saved simulator configs / exports (may contain a charger password)
+*-config.json
